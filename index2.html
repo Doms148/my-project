@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Personal Brand</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+    background-color: #0f0f0f;
+    color: #ffffff;
+}
+
+/* NAV */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background: rgba(15,15,15,0.95);
+}
+
+.logo {
+    font-size: 18px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+nav li {
+    font-size: 12px;
+    letter-spacing: 1px;
+    opacity: 0.6;
+    cursor: pointer;
+}
+
+nav li.active,
+nav li:hover {
+    opacity: 1;
+    color: #f47b20;
+}
+
+/* SECTIONS */
+section {
+    min-height: 100vh;
+    display: flex;
+    padding-top: 80px;
+}
+
+/* HERO SECTION */
+.hero {
+    background: #0f0f0f;
+}
+
+.hero-text {
+    width: 55%;
+    padding: 120px 80px;
+    position: relative;
+}
+
+.hero-text::after {
+    content: "";
+    position: absolute;
+    top: 170px;
+    left: 0;
+    width: 85%;
+    height: 2px;
+    background: #f47b20;
+}
+
+.name {
+    font-size: 14px;
+    letter-spacing: 2px;
+    opacity: 0.7;
+    margin-bottom: 40px;
+}
+
+.hero-title {
+    font-size: 72px;
+    font-weight: 900;
+    line-height: 1.05;
+}
+
+.hero-title span {
+    display: block;
+}
+
+.hero-image {
+    width: 45%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-image img {
+    width: 80%;
+    border-radius: 6px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.7);
+}
+
+/* ABOUT SECTION */
+.about {
+    background: linear-gradient(180deg, #121212, #0b0b0b);
+}
+
+.about-text {
+    width: 55%;
+    padding: 120px 80px;
+}
+
+.about h2 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.about p {
+    max-width: 520px;
+    font-size: 15px;
+    line-height: 1.8;
+    opacity: 0.75;
+}
+
+.about-image {
+    width: 45%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.about-image img {
+    width: 75%;
+    border-radius: 6px;
+}
+
+/* FADE IN */
+.fade {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s ease;
+}
+
+.fade.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    section {
+        flex-direction: column;
+    }
+
+    .hero-text,
+    .about-text,
+    .hero-image,
+    .about-image {
+        width: 100%;
+    }
+
+    .hero-title {
+        font-size: 48px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">OLORUNFEMI GOD'S-DOMINION</div>
+    <ul id="nav">
+        <li class="active">HOME</li>
+        <li>ABOUT</li>
+        <li>PUBLICATIONS</li>
+        <li>SPEAKING</li>
+        <li>CONTACT</li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <div class="hero-text fade">
+        <div class="name">OLORUNFEMI GOD'S-DOMINION</div>
+
+        <div class="hero-title" id="rotatingTitle">
+            <span>SPEAKER.</span>
+        </div>
+    </div>
+
+    <div class="hero-image fade">
+        <img src="Image/Image 1.jfif" alt="Profile">
+    </div>
+</section>
+
+
+<section class="about">
+    <div class="about-text fade">
+        <h2>About</h2>
+        <p>
+         I am a systems-oriented thinker with a strong interest in technology, leadership, and disciplined execution. I enjoy designing and building structured solutions that turn complex ideas into practical, real-world systems. My work is driven by clarity, consistency, and impact—whether through developing technical projects, refining processes, or communicating ideas with precision. I thrive in environments that value strategic thinking, accountability, and continuous improvement.
+        </p>
+    </div>
+
+    <div class="about-image fade">
+        <img src="Image/Image 1.jfif" alt="About">
+    </div>
+</section>
+
+<script>
+
+document.querySelectorAll("#nav li").forEach(item => {
+    item.addEventListener("click", () => {
+        document.querySelectorAll("#nav li").forEach(i => i.classList.remove("active"));
+        item.classList.add("active");
+    });
+});
+
+
+const titles = ["EDUCATOR.", "STRATEGIST.", "SPEAKER."];
+let i = 0;
+const titleEl = document.getElementById("rotatingTitle");
+
+setInterval(() => {
+    i = (i + 1) % titles.length;
+    titleEl.innerHTML = `<span>${titles[i]}</span>`;
+}, 2200);
+
+
+const faders = document.querySelectorAll(".fade");
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+    });
+}, { threshold: 0.2 });
+
+faders.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
